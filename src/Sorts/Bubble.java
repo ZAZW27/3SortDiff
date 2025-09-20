@@ -1,6 +1,8 @@
 package Sorts;
 
 import java.util.LinkedList;
+import static Sorts.Alat.printListHighlight;
+import static Sorts.Alat.timeSpent;
 
 public class Bubble {
     public static void sort(LinkedList<Integer> list) {
@@ -47,26 +49,9 @@ public class Bubble {
             }
         }
 
-        System.out.printf("%06.2f ms%n", (System.nanoTime() - startTime) / 1_000_000.0);
+        timeSpent(System.nanoTime() - startTime);
         return list;
     }
-
-    private static void printListHighlight(LinkedList<Integer> list, int idx1, int idx2,
-                                           String colour, String reset) {
-        StringBuilder sb = new StringBuilder("[");
-        for (int k = 0; k < list.size(); k++) {
-            if (k == idx1 || k == idx2) {
-                sb.append(colour).append(list.get(k)).append(reset);
-            } else {
-                sb.append(list.get(k));
-            }
-            if (k != list.size() - 1) sb.append(", ");
-        }
-        sb.append("]");
-        System.out.println(sb.toString());
-    }
-
-
 
     public static LinkedList<Integer> hugeSort(LinkedList<Integer> list) {
         int listSize = list.size();
@@ -88,7 +73,7 @@ public class Bubble {
             }
         }
 
-        System.out.printf("%06.2f ms%n", (System.nanoTime() - startTime) / 1_000_000.0);
+        timeSpent(System.nanoTime() - startTime);
         return list;
     }
 

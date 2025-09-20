@@ -2,6 +2,9 @@ package Sorts;
 
 import java.util.LinkedList;
 
+import static Sorts.Alat.printListHighlight;
+import static Sorts.Alat.timeSpent;
+
 public class Selection {
     public static void sort(LinkedList<Integer> list) {
         if(list.size() > 10){
@@ -45,28 +48,13 @@ public class Selection {
                 printListHighlight(list, i, -1, YELLOW_BG, RESET);
             } else {
                 System.out.println("Step " + step++ + ": Element " + list.get(i) +
-                        " at position " + i + " is already the minimum");
+                        " already low valued");
                 printListHighlight(list, i, -1, YELLOW_BG, RESET);
             }
         }
 
-        System.out.printf("%06.2f ms%n", (System.nanoTime() - startTime) / 1_000_000.0);
+        timeSpent(System.nanoTime() - startTime);
         return list;
-    }
-
-    private static void printListHighlight(LinkedList<Integer> list, int idx1, int idx2,
-                                           String colour, String reset) {
-        StringBuilder sb = new StringBuilder("[");
-        for (int k = 0; k < list.size(); k++) {
-            if (k == idx1 || k == idx2) {
-                sb.append(colour).append(list.get(k)).append(reset);
-            } else {
-                sb.append(list.get(k));
-            }
-            if (k != list.size() - 1) sb.append(", ");
-        }
-        sb.append("]");
-        System.out.println(sb.toString());
     }
 
     public static LinkedList<Integer> hugeSort(LinkedList<Integer> list) {
@@ -87,7 +75,7 @@ public class Selection {
             }
         }
 
-        System.out.printf("%06.2f ms%n", (System.nanoTime() - startTime) / 1_000_000.0);
+        timeSpent(System.nanoTime() - startTime);
         return list;
     }
 }
