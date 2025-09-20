@@ -27,18 +27,14 @@ public class Insertion {
         for (int i = 1; i < listSize; i++) {
             int key = list.get(i);
             int j = i - 1;
+            System.out.println("Step " + step++ + ": Arrange " + key);
 
-            // Announce the element being inserted
-            System.out.println("Step " + step++ + ": Inserting " + key + " into sorted portion");
-
-            // Move elements of list[0..i-1] that are greater than key to one position ahead
             while (j >= 0 && list.get(j) > key) {
                 list.set(j + 1, list.get(j));
                 j = j - 1;
             }
             list.set(j + 1, key);
 
-            // Show the list highlighting the inserted element
             printListHighlight(list, j + 1, -1, YELLOW_BG, RESET);
         }
 
@@ -68,8 +64,6 @@ public class Insertion {
         for (int i = 1; i < listSize; i++) {
             int key = list.get(i);
             int j = i - 1;
-
-            // Move elements of list[0..i-1] that are greater than key to one position ahead
             while (j >= 0 && list.get(j) > key) {
                 list.set(j + 1, list.get(j));
                 j = j - 1;

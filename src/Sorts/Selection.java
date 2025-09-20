@@ -38,15 +38,10 @@ public class Selection {
                 int minValue = list.get(minIndex);
 
                 // Announce the operation
-                System.out.println("Step " + step++ + ": Found minimum " + minValue +
-                        " at position " + minIndex + ", moving to position " + i);
+                System.out.println("Step " + step++ + ": Min val " + minValue);
 
-                // Remove the minimum element
                 list.remove(minIndex);
-                // Insert it at the front of the unsorted portion
                 list.add(i, minValue);
-
-                // Show the list highlighting the moved element
                 printListHighlight(list, i, -1, YELLOW_BG, RESET);
             } else {
                 System.out.println("Step " + step++ + ": Element " + list.get(i) +
@@ -79,7 +74,6 @@ public class Selection {
         long startTime = System.nanoTime();
 
         for (int i = 0; i < listSize - 1; i++) {
-            // Find the minimum element in the remaining unsorted array
             int minIndex = i;
             for (int j = i + 1; j < listSize; j++) {
                 if (list.get(j) < list.get(minIndex)) {
@@ -87,7 +81,6 @@ public class Selection {
                 }
             }
 
-            // Remove minimum element and insert it at the front of unsorted portion
             if (minIndex != i) {
                 int minValue = list.remove(minIndex);
                 list.add(i, minValue);

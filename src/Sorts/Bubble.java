@@ -72,18 +72,20 @@ public class Bubble {
         int listSize = list.size();
         long startTime = System.nanoTime();
 
-        for (int i = 0; i < listSize; i++) {
+        while(true){
             boolean swapped = false;
-            for (int j = 0; j < listSize - i - 1; j++) {
-                if (list.get(j) > list.get(j + 1)) {
-                    int temp = list.get(j);
-                    list.set(j, list.get(j + 1));
-                    list.set(j + 1, temp);
+
+            for (int i = 0; i < listSize - 1; i++) {
+                if (list.get(i) > list.get(i + 1)) {
+                    list.set(i, list.get(i + 1));
+                    list.set(i + 1, list.get(i));
                     swapped = true;
                 }
             }
 
-            if (!swapped) break;
+            if(!swapped){
+                break;
+            }
         }
 
         System.out.printf("%06.2f ms%n", (System.nanoTime() - startTime) / 1_000_000.0);

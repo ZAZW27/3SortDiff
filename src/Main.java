@@ -17,8 +17,11 @@ public class Main {
         }
 
 //        System.out.println(numbers);
-    //    Bubble.sort(numbers);
-        // Insertion.sort(numbers);
-    //    Selection.sort(numbers);
+        System.out.print("Bubble Sort: ");
+        Bubble.sort(numbers);
+        System.out.print("Selection sort: ");
+        Selection.sort(numbers);
+        System.out.print("Insertion sort: ");
+        Insertion.sort(numbers);
     }
 }
