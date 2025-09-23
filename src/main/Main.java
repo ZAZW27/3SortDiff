@@ -1,6 +1,8 @@
-import Sorts.Bubble;
-import Sorts.Insertion;
-import Sorts.Selection;
+package main;
+
+import main.Sorts.Bubble;
+import main.Sorts.Insertion;
+import main.Sorts.Selection;
 
 import java.util.LinkedList;
 import java.util.Random;
@@ -10,8 +12,8 @@ import java.util.Random;
 public class Main {
     public static void main(String[] args) {
         Random rand = new Random();
-        int jumlah_perulangan = 1000;
-        Boolean isDupeable = false;
+        int jumlah_perulangan = 10000;
+        Boolean isDupeable = true;
         LinkedList<Integer> numbers = new LinkedList<Integer>();
         if(isDupeable){
             dupes(numbers, rand,  jumlah_perulangan);
@@ -32,7 +34,7 @@ public class Main {
 
     public static LinkedList<Integer> noDupes(LinkedList<Integer> list, Random rand,  int jumlah){
         for (int i = 0; i < jumlah; i++) {
-            int ranNum = rand.nextInt(10000);
+            int ranNum = rand.nextInt(1000);
             if (!list.contains(ranNum)) {
                 list.add(ranNum);
             }else{
@@ -44,7 +46,7 @@ public class Main {
 
     public static void dupes(LinkedList<Integer> list, Random rand, int jumlah){
         for (int i = 0; i < jumlah; i++) {
-            list.add(rand.nextInt(100));
+            list.add(rand.nextInt(1000));
         }
     }
 }

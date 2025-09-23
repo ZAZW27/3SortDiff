@@ -1,9 +1,9 @@
-package Sorts;
+package main.Sorts;
 
 import java.util.LinkedList;
 
-import static Sorts.Alat.printListHighlight;
-import static Sorts.Alat.timeSpent;
+import static main.Sorts.Alat.printListHighlight;
+import static main.Sorts.Alat.timeSpent;
 
 public class Selection {
     public static void sort(LinkedList<Integer> list) {

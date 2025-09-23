@@ -1,4 +1,4 @@
-package Sorts;
+package main.Sorts;
 
 import java.util.LinkedList;
 
