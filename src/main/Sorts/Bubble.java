@@ -1,51 +1,62 @@
 package main.Sorts;
 
-import java.util.LinkedList;
-import static main.Sorts.Alat.printListHighlight;
+import main.node.linkedlist;
+import main.node.node;
 import static main.Sorts.Alat.timeSpent;
 
 public class Bubble {
-    public static void sort(LinkedList<Integer> list) {
+    public static void sort(linkedlist list) {
         if(list.size() > 10){
+//            System.out.println("huge");
             hugeSort(list);
         }else{
+//            System.out.println("Small");
             smallSort(list);
         }
     }
 
-    public static LinkedList<Integer> smallSort(LinkedList<Integer> list) {
+    public static linkedlist smallSort(linkedlist list) {
         System.out.println("======== Original list ========");
-        System.out.println(list);
-        System.out.println("===============================");
-        int listSize = list.size();
+        displayList(list);
+        System.out.println("\n===============================");
         int step = 1;
 
-        // ANSI colour codes (reset at the end)
+        // ANSI colour codes
         final String YELLOW_BG = "\u001B[33m";
         final String RESET = "\u001B[0m";
 
         long startTime = System.nanoTime();
-        for (int i = 0; i < listSize; i++) {
+
+        // OPTIMASI: Pakai array untuk akses cepat
+        node[] nodes = new node[list.size()];
+        node temp = list.first;
+        for (int i = 0; i < nodes.length; i++) {
+            nodes[i] = temp;
+            temp = temp.getnext();
+        }
+
+        // Bubble sort dengan array indexing
+        for (int i = 0; i < nodes.length; i++) {
             boolean swapped = false;
-            for (int j = 0; j < listSize - i - 1; j++) {
-                int first = list.get(j);
-                int second = list.get(j + 1);
+            for (int j = 0; j < nodes.length - i - 1; j++) {
+                int first = nodes[j].getdata();
+                int second = nodes[j + 1].getdata();
+
                 if (first > second) {
-                    // Announce the swap
                     System.out.println("Step " + step++ + ": Swapping " + first + " and " + second);
 
-                    // Swap directly in the linked list
-                    list.set(j, second);
-                    list.set(j + 1, first);
+                    // Swap data langsung
+                    nodes[j].setdata(second);
+                    nodes[j + 1].setdata(first);
                     swapped = true;
 
-                    // Show the list highlighting the swapped elements
                     printListHighlight(list, j, j + 1, YELLOW_BG, RESET);
+                    System.out.println();
                 }
             }
 
             if (!swapped) {
-                break; // already sorted
+                break; // Sudah sorted
             }
         }
 
@@ -53,22 +64,37 @@ public class Bubble {
         return list;
     }
 
-    public static LinkedList<Integer> hugeSort(LinkedList<Integer> list) {
-        int listSize = list.size();
+    public static linkedlist hugeSort(linkedlist list) {
         long startTime = System.nanoTime();
 
-        while(true){
+        if (list.size() <= 1) {
+            timeSpent(System.nanoTime() - startTime);
+            return list;
+        }
+
+        // OPTIMASI: Array untuk akses O(1)
+        node[] nodes = new node[list.size()];
+        node temp = list.first;
+        for (int i = 0; i < nodes.length; i++) {
+            nodes[i] = temp;
+            temp = temp.getnext();
+        }
+
+        // Bubble sort super cepat
+        for (int i = 0; i < nodes.length; i++) {
             boolean swapped = false;
 
-            for (int i = 0; i < listSize - 1; i++) {
-                if (list.get(i) > list.get(i + 1)) {
-                    list.set(i, list.get(i + 1));
-                    list.set(i + 1, list.get(i));
+            for (int j = 0; j < nodes.length - i - 1; j++) {
+                if (nodes[j].getdata() > nodes[j + 1].getdata()) {
+                    // Swap data
+                    int tempData = nodes[j].getdata();
+                    nodes[j].setdata(nodes[j + 1].getdata());
+                    nodes[j + 1].setdata(tempData);
                     swapped = true;
                 }
             }
 
-            if(!swapped){
+            if (!swapped) {
                 break;
             }
         }
@@ -77,4 +103,43 @@ public class Bubble {
         return list;
     }
 
+    // Helper methods
+    private static void displayList(linkedlist list) {
+        System.out.print("[");
+        node temp = list.first;
+        boolean first = true;
+        while (temp != null) {
+            if (!first) {
+                System.out.print(", ");
+            }
+            System.out.print(temp.getdata());
+            temp = temp.getnext();
+            first = false;
+        }
+        System.out.print("]");
+    }
+
+    private static void printListHighlight(linkedlist list, int pos1, int pos2, String colorCode, String resetCode) {
+        System.out.print("[");
+        node temp = list.first;
+        int index = 0;
+        boolean first = true;
+
+        while (temp != null) {
+            if (!first) {
+                System.out.print(", ");
+            }
+
+            if (index == pos1 || index == pos2) {
+                System.out.print(colorCode + temp.getdata() + resetCode);
+            } else {
+                System.out.print(temp.getdata());
+            }
+
+            temp = temp.getnext();
+            index++;
+            first = false;
+        }
+        System.out.print("]");
+    }
 }
